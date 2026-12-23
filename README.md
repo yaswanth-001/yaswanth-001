@@ -14,6 +14,10 @@ Hi! I'm a Computer Science student passionate about building things, solving pro
 
 ![Snake eating my GitHub contributions](./snake.svg)
 
+## [CodeChef](https://www.codechef.com/users/kl2400031811)
+
+[![CodeChef daily submissions over the last six months](./codechef.svg)](https://www.codechef.com/users/kl2400031811)
+
 ## 🏆 GitHub Trophies
 ![](https://github-profile-trophy.vercel.app/?username=yaswanth-001&theme=dark&no-frame=false&no-bg=false&margin-w=4)
 
