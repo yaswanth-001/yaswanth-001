@@ -14,6 +14,12 @@ Hi! I'm a Computer Science student passionate about building things, solving pro
 
 ![Snake eating my GitHub contributions](./snake.svg)
 
+## [LeetCode](https://leetcode.com/u/kl2400031811/)
+
+[![LeetCode submission snake](./leetcode.svg)](https://leetcode.com/u/kl2400031811/)
+
+<sub>23 Dec 2026 snapshot · 670 submissions in the past year · 98 active days · 22-day all-time best streak</sub>
+
 ## [CodeChef](https://www.codechef.com/users/kl2400031811)
 
 [![CodeChef daily submissions over the last six months](./codechef.svg)](https://www.codechef.com/users/kl2400031811)
