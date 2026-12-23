@@ -1,0 +1,69 @@
+name: CodeChef calendar
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '47 0,12 * * *'
+  push:
+    branches: [main]
+    paths: [.github/workflows/practice.yml]
+permissions:
+  contents: write
+jobs:
+  calendar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - name: Read public submission counts and draw six months
+        shell: python
+        run: |
+          import datetime as dt, json, pathlib, re, urllib.request
+          url = 'https://www.codechef.com/users/kl2400031811'
+          req = urllib.request.Request(url, headers={'User-Agent':'Mozilla/5.0 (compatible; GitHub profile calendar)'})
+          with urllib.request.urlopen(req, timeout=30) as response:
+              html = response.read().decode('utf-8')
+          match = re.search(r'userDailySubmissions\s*=\s*(\[.*?\])\s*;', html, re.S)
+          if not match:
+              raise ValueError('No submission calendar found. Keeping previous image.')
+          rows = json.loads(match[1])
+          data = {dt.date(*map(int, r['date'].split('-'))): int(r['count']) for r in rows}
+          if not data:
+              raise ValueError('Empty calendar')
+          day = dt.timedelta(days=1)
+          end = dt.datetime.now(dt.timezone(dt.timedelta(hours=5, minutes=30))).date()
+          start = end.replace(day=1) - day
+          for _ in range(5):
+              start = start.replace(day=1) - day
+          start = start.replace(day=min(end.day, start.day))
+          start -= day * ((start.weekday()+1)%7)
+          dates = [start+i*day for i in range((end-start).days+1)]
+          values = [data.get(d,0) for d in dates]
+          print(sum(values), 'submissions on', sum(v>0 for v in values), 'days')
+          colors = ['#21262d','#0e4429','#006d32','#26a641','#39d353']
+          width = 88 + 24*((len(dates)+6)//7)
+          svg = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} 266" width="{width}" height="266"><rect width="100%" height="100%" rx="12" fill="#0d1117"/><g font-family="Verdana,sans-serif" font-size="13" fill="#a8b3c2">']
+          for i,label in enumerate(['Sun','Tue','Thu','Sat']):
+              svg.append(f'<text x="17" y="{60+48*i}">{label}</text>')
+          last = -3
+          for i,(d,v) in enumerate(zip(dates,values)):
+              w,r = divmod(i,7)
+              x,y = 64+24*w,46+24*r
+              if (i==0 or d.day==1) and w-last>=2:
+                  svg.append(f'<text x="{x}" y="29">{d:%b}</text>')
+                  last = w
+              c = colors[sum(v>n for n in [0,5,10,15])]
+              svg.append(f'<rect x="{x}" y="{y}" width="19" height="19" rx="3" fill="{c}"><title>{d}: {v} submissions</title></rect>')
+          svg.append(f'<text x="64" y="244">{sum(values)} submissions across {sum(v>0 for v in values)} active days</text><text x="{width-190}" y="244">Less</text>')
+          for j,c in enumerate(colors):
+              svg.append(f'<rect x="{width-151+j*18}" y="232" width="14" height="14" rx="2" fill="{c}"/>')
+          svg.append(f'<text x="{width-56}" y="244">More</text></g></svg>')
+          pathlib.Path('codechef.svg').write_text('\n'.join(svg))
+      - name: Publish changed calendar
+        run: |
+          git add codechef.svg
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Refresh CodeChef submission calendar'
+          git pull --rebase origin main
+          git push origin HEAD:main
