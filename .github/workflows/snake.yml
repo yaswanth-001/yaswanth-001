@@ -1,0 +1,47 @@
+name: Contribution snake
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 0,12 * * *'
+  push:
+    branches: [main]
+    paths: [.github/workflows/snake.yml]
+permissions:
+  contents: read
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: yaswanth-001
+          outputs: dist/snake.svg?palette=github-dark
+      - uses: actions/upload-artifact@v4
+        with:
+          name: snake
+          path: dist/snake.svg
+          if-no-files-found: error
+          retention-days: 1
+  publish:
+    needs: generate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: snake
+      - name: Update only the snake image
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test -s snake.svg
+          file="repos/$GITHUB_REPOSITORY/contents/snake.svg"
+          args=()
+          if sha=$(gh api "$file" --jq .sha 2>/dev/null); then
+            if [ "$sha" = "$(git hash-object snake.svg)" ]; then exit 0; fi
+            args+=(-f "sha=$sha")
+          fi
+          base64 -w0 snake.svg > encoded.txt
+          gh api --method PUT "$file" -f message='Refresh contribution snake' -F content=@encoded.txt "${args[@]}" --silent
