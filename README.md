@@ -12,6 +12,8 @@ Hi! I'm a Computer Science student passionate about building things, solving pro
 ![](https://streak-stats.demolab.com/?user=yaswanth-001&theme=neon&hide_border=false)<br/>
 ![](https://github-readme-stats.shion.dev/api/top-langs/?username=yaswanth-001&theme=neon&hide_border=false&include_all_commits=true&count_private=false&layout=compact)
 
+![Snake eating my GitHub contributions](./snake.svg)
+
 ## 🏆 GitHub Trophies
 ![](https://github-profile-trophy.vercel.app/?username=yaswanth-001&theme=dark&no-frame=false&no-bg=false&margin-w=4)
 
