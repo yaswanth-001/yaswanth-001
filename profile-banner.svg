@@ -1,56 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="264" viewBox="0 0 1000 264" role="img" aria-labelledby="title desc">
-  <title id="title">Kadambala Yaswanth | Full-stack development</title>
-  <desc id="desc">Midnight blue and teal developer banner with animated orbital network and terminal cursor.</desc>
-  <defs>
-    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#07111f"/><stop offset="1" stop-color="#102e3a"/></linearGradient>
-    <linearGradient id="accent"><stop stop-color="#22d3ee"/><stop offset="1" stop-color="#5eead4"/></linearGradient>
-    <radialGradient id="halo"><stop stop-color="#14b8a6" stop-opacity=".23"/><stop offset="1" stop-color="#14b8a6" stop-opacity="0"/></radialGradient>
-    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#67e8f9" stroke-opacity=".055"/></pattern>
-    <clipPath id="frame"><rect width="1000" height="264" rx="20"/></clipPath>
-    <style>
-      .orbit{transform-origin:808px 132px;animation:spin 24s linear infinite}
-      .reverse{transform-origin:808px 132px;animation:spin 18s linear infinite reverse}
-      .cursor{animation:blink 1.2s steps(1,end) infinite}
-      .pulse{animation:pulse 3.4s ease-in-out infinite}
-      .pulse:nth-child(2){animation-delay:1s}
-      .pulse:nth-child(3){animation-delay:2s}
-      .beam{stroke-dasharray:80 850;animation:sweep 5s linear infinite}
-      @keyframes spin{to{transform:rotate(360deg)}}
-      @keyframes blink{0%,58%{opacity:1}59%,100%{opacity:0}}
-      @keyframes pulse{0%,100%{opacity:.4}50%{opacity:1}}
-      @keyframes sweep{from{stroke-dashoffset:80}to{stroke-dashoffset:-850}}
-      @media (prefers-reduced-motion:reduce){.orbit,.reverse,.cursor,.pulse,.beam{animation:none}}
-    </style>
-  </defs>
-  <g clip-path="url(#frame)">
-    <rect width="1000" height="264" fill="url(#bg)"/>
-    <rect width="1000" height="264" fill="url(#grid)"/>
-    <circle cx="808" cy="132" r="260" fill="url(#halo)"/>
-    <path d="M665 0V264" stroke="#5eead4" stroke-opacity=".12"/>
-    <path d="M655 31H716L746 61H894L925 30H1000M656 232H729L761 200H886L918 232H1000" fill="none" stroke="#67e8f9" stroke-opacity=".12"/>
-    <g fill="none" stroke="#5eead4">
-      <circle cx="808" cy="132" r="112" stroke-opacity=".13"/>
-      <circle cx="808" cy="132" r="84" stroke-opacity=".22" stroke-dasharray="2 8"/>
-      <circle cx="808" cy="132" r="56" stroke-opacity=".16"/>
-    </g>
-    <g class="orbit"><circle cx="808" cy="132" r="112" fill="none" stroke="#22d3ee" stroke-width="2" stroke-dasharray="80 624" stroke-linecap="round"/><circle cx="920" cy="132" r="5" fill="#67e8f9"/><circle cx="808" cy="20" r="3" fill="#5eead4"/></g>
-    <g class="reverse"><circle cx="808" cy="132" r="84" fill="none" stroke="#5eead4" stroke-width="2" stroke-dasharray="35 493" stroke-linecap="round"/><circle cx="808" cy="216" r="4" fill="#5eead4"/></g>
-    <g fill="none" stroke="#67e8f9" stroke-opacity=".55" stroke-width="1.5">
-      <path d="M808 87L847 110V154L808 177L769 154V110Z" fill="#0c2533"/>
-      <path d="M793 118L780 132L793 146M823 118L836 132L823 146M814 112L802 152" stroke="#b7fff6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-    </g>
-    <g fill="#22d3ee"><circle class="pulse" cx="716" cy="31" r="3"/><circle class="pulse" cx="925" cy="30" r="3"/><circle class="pulse" cx="918" cy="232" r="3"/></g>
-    <g font-family="Arial, Helvetica, sans-serif">
-      <text x="45" y="52" fill="#5eead4" font-size="13" font-weight="700" letter-spacing="2.5">SOFTWARE ENGINEERING / FULL STACK</text>
-      <text x="45" y="108" fill="#f0fdfa" font-size="38" font-weight="700" letter-spacing=".4">KADAMBALA YASWANTH</text>
-      <text x="47" y="140" fill="#a6c9d5" font-size="17">Java · Spring Boot · React · AI · Cloud</text>
-    </g>
-    <rect x="45" y="164" width="566" height="53" rx="11" fill="#071824" stroke="#3d6675"/>
-    <circle cx="63" cy="190" r="4" fill="#5eead4"/>
-    <text x="78" y="196" font-family="Consolas, 'Courier New', monospace" font-size="16" fill="#c5f4f1">&gt; build. test. deploy. repeat.</text>
-    <rect class="cursor" x="370" y="181" width="9" height="16" rx="1" fill="#5eead4"/>
-    <rect x="45" y="235" width="566" height="2" rx="1" fill="#214b58"/>
-    <path class="beam" d="M45 236H611" stroke="url(#accent)" stroke-width="2" stroke-linecap="round"/>
-  </g>
-  <rect x=".5" y=".5" width="999" height="263" rx="20" fill="none" stroke="#376678"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="248" viewBox="0 0 1000 248">
+<title>Kadambala Yaswanth — Java and algorithms</title>
+<defs><linearGradient id="bg" x2="1" y2=".4"><stop stop-color="#090f22"/><stop offset="1" stop-color="#18294b"/></linearGradient><linearGradient id="bars" x2="0" y2="1"><stop stop-color="#69f5d3"/><stop offset="1" stop-color="#5370ec"/></linearGradient></defs>
+<style>.bar{transform-box:fill-box;transform-origin:center bottom;animation:sort 7s infinite ease-in-out}@keyframes sort{0%,12%,100%{transform:scaleY(var(--a))}42%,65%{transform:scaleY(var(--b))}82%{transform:scaleY(var(--c))}}@media(prefers-reduced-motion:reduce){.bar{animation:none;transform:scaleY(var(--b))}}</style>
+<rect width="1000" height="248" rx="22" fill="url(#bg)"/>
+<g font-family="Arial,sans-serif"><text x="48" y="63" fill="#69f5d3" font-size="16" font-weight="bold" letter-spacing="3">JAVA DEVELOPER</text><text x="45" y="131" fill="#f8fafc" font-weight="bold" font-size="50">Kadambala Yaswanth</text><text x="48" y="180" fill="#bfd0ed" font-size="21">Backend development · Data structures &amp; algorithms</text></g>
+<path d="M640 195H956M640 151H956M640 107H956M640 63H956" stroke="#ffffff" opacity=".1"/>
+<rect class="bar" x="644" y="43" width="13" height="150" rx="5" fill="url(#bars)" style="--a:0.16666666666666666;--b:0.16666666666666666;--c:0.16666666666666666"/>
+<rect class="bar" x="663" y="43" width="13" height="150" rx="5" fill="url(#bars)" style="--a:0.5555555555555556;--b:0.2222222222222222;--c:0.7777777777777778"/>
+<rect class="bar" x="682" y="43" width="13" height="150" rx="5" fill="url(#bars)" style="--a:0.9444444444444444;--b:0.2777777777777778;--c:0.5"/>
+<rect class="bar" x="701" y="43" width="13" height="150" rx="5" fill="url(#bars)" style="--a:0.4444444444444444;--b:0.3333333333333333;--c:0.2222222222222222"/>
+<rect class="bar" x="720" y="43" width="13" height="150" rx="5" fill="url(#bars)" style="--a:0.8333333333333334;--b:0.3888888888888889;--c:0.8333333333333334"/>
+<rect class="bar" x="739" y="43" width="13" height="150" rx="5" fill="url(#bars)" style="--a:0.3333333333333333;--b:0.4444444444444444;--c:0.5555555555555556"/>
+<rect class="bar" x="758" y="43" width="13" height="150" rx="5" fill="url(#bars)" style="--a:0.7222222222222222;--b:0.5;--c:0.2777777777777778"/>
+<rect class="bar" x="777" y="43" width="13" height="150" rx="5" fill="url(#bars)" style="--a:0.2222222222222222;--b:0.5555555555555556;--c:0.8888888888888888"/>
+<rect class="bar" x="796" y="43" width="13" height="150" rx="5" fill="url(#bars)" style="--a:0.6111111111111112;--b:0.6111111111111112;--c:0.6111111111111112"/>
+<rect class="bar" x="815" y="43" width="13" height="150" rx="5" fill="url(#bars)" style="--a:1;--b:0.6666666666666666;--c:0.3333333333333333"/>
+<rect class="bar" x="834" y="43" width="13" height="150" rx="5" fill="url(#bars)" style="--a:0.5;--b:0.7222222222222222;--c:0.9444444444444444"/>
+<rect class="bar" x="853" y="43" width="13" height="150" rx="5" fill="url(#bars)" style="--a:0.8888888888888888;--b:0.7777777777777778;--c:0.6666666666666666"/>
+<rect class="bar" x="872" y="43" width="13" height="150" rx="5" fill="url(#bars)" style="--a:0.3888888888888889;--b:0.8333333333333334;--c:0.3888888888888889"/>
+<rect class="bar" x="891" y="43" width="13" height="150" rx="5" fill="url(#bars)" style="--a:0.7777777777777778;--b:0.8888888888888888;--c:1"/>
+<rect class="bar" x="910" y="43" width="13" height="150" rx="5" fill="url(#bars)" style="--a:0.2777777777777778;--b:0.9444444444444444;--c:0.7222222222222222"/>
+<rect class="bar" x="929" y="43" width="13" height="150" rx="5" fill="url(#bars)" style="--a:0.6666666666666666;--b:1;--c:0.4444444444444444"/>
 </svg>
